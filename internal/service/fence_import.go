@@ -16,9 +16,10 @@ func ImportFenceSources(source *fencesource.Source, names []string) (FenceImport
 			report.MaxOpen = source.MaxActive
 			return report, err
 		}
-		defer handle.Close()
+		doc := handle.Read()
+		handle.Close()
+		report.Documents = append(report.Documents, doc)
 		report.Audit = append(report.Audit, "success:"+name)
-		report.Documents = append(report.Documents, handle.Read())
 	}
 	report.MaxOpen = source.MaxActive
 	return report, nil
