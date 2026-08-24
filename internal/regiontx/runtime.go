@@ -22,10 +22,10 @@ type Publisher struct {
 
 func (p *Publisher) Publish(region string) error {
 	p.Attempts++
-	p.Events = append(p.Events, region)
 	if p.Attempts <= p.Failures {
 		return fmt.Errorf("region publisher temporarily unavailable")
 	}
+	p.Events = append(p.Events, region)
 	return nil
 }
 
