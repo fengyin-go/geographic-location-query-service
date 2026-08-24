@@ -48,5 +48,7 @@ func main() {
 	if err := srv.Shutdown(ctx); err != nil {
 		log.Errorf("服务关闭失败: %v", err)
 	}
+	// 停止最近地点查询等后台残留任务，等待其退出，避免 goroutine 泄漏或阻塞进程退出。
+	application.Close()
 	log.Infof("服务已关闭")
 }
